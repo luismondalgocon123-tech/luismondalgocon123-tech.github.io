@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semana 2 - Cuestionarios | Luis Fernando Mondalgo Quispe</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+        .modal-content {
+            background-color: white;
+            margin: 2% auto;
+            padding: 0;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+        }
+        .question-item {
+            border-left: 4px solid #3b82f6;
+            transition: all 0.3s ease;
+        }
+        .question-item:hover {
+            border-left-color: #1d4ed8;
+            background-color: #f8fafc;
+        }
+        .answer-text {
+            line-height: 1.7;
+        }
+        .close-btn {
+            transition: all 0.3s ease;
+        }
+        .close-btn:hover {
+            transform: rotate(90deg);
+        }
+    </style>
+</head>
+<body class="min-h-screen gradient-bg">
+    <!-- Header -->
+    <header class="text-center py-8 px-4">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-2">
+                Semana 2
+            </h1>
+            <p class="text-xl text-white/90">Tecnologías Móviles y Ecosistema Digital</p>
+            <div class="mt-4">
+                <button onclick="goBack()" class="bg-white/20 hover:bg-white/30 text-white px-6 py-2 rounded-full transition-all duration-300">
+                    ← Volver al Portafolio
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pb-12 px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-12">
+                <h2 class="text-3xl font-bold text-gray-800 text-center mb-8">
+                    Cuestionarios de Evaluación
+                </h2>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Cuestionario 1 -->
+                    <div class="bg-gradient-to-br from-blue-50 to-indigo-100 rounded-2xl p-8 text-center">
+                        <div class="mb-6">
+                            <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">Cuestionario 1</h3>
+                            <p class="text-gray-600">Tecnologías Móviles y Ecosistema Digital</p>
+                            <p class="text-sm text-gray-500 mt-2">20 Preguntas</p>
+                        </div>
+                        <button onclick="openModal('modal1')" class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-3 px-8 rounded-xl transition-all duration-300 transform hover:scale-105">
+                            Ver Cuestionario
+                        </button>
+                    </div>
+
+                    <!-- Cuestionario 2 -->
+                    <div class="bg-gradient-to-br from-purple-50 to-violet-100 rounded-2xl p-8 text-center">
+                        <div class="mb-6">
+                            <div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">Cuestionario 2</h3>
+                            <p class="text-gray-600">Arquitectura de Aplicaciones Móviles</p>
+                            <p class="text-sm text-gray-500 mt-2">20 Preguntas</p>
+                        </div>
+                        <button onclick="openModal('modal2')" class="bg-purple-500 hover:bg-purple-600 text-white font-semibold py-3 px-8 rounded-xl transition-all duration-300 transform hover:scale-105">
+                            Ver Cuestionario
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Info Section -->
+                <div class="mt-12 bg-gray-50 rounded-2xl p-6">
+                    <h4 class="text-lg font-semibold text-gray-800 mb-3">📚 Información del Módulo</h4>
+                    <p class="text-gray-600 leading-relaxed">
+                        Este módulo aborda los fundamentos de las tecnologías móviles, su impacto en la sociedad moderna, 
+                        y las tendencias emergentes que están definiendo el futuro de la conectividad digital.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Cuestionario 1 -->
+    <div id="modal1" class="modal">
+        <div class="modal-content">
+            <div class="bg-gradient-to-r from-blue-500 to-indigo-600 text-white p-6 rounded-t-2xl">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-2xl font-bold">Cuestionario 1: Tecnologías Móviles y Ecosistema Digital</h3>
+                    <button onclick="closeModal('modal1')" class="close-btn text-white hover:text-gray-200 text-3xl font-bold">×</button>
+                </div>
+            </div>
+            <div class="p-6 space-y-6">
+                <div class="question-item bg-white p-4 rounded-lg border-l-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">1. ¿Cómo se definen las tecnologías móviles y qué impacto han tenido en la sociedad en las últimas décadas?</h4>
+                    <p class="answer-text text-gray-700">Las tecnologías móviles se definen como el conjunto de dispositivos, aplicaciones y servicios que permiten la comunicación y el acceso a información de manera inalámbrica y portátil. En las últimas décadas, han revolucionado la sociedad al democratizar el acceso a la información, transformar las relaciones sociales, cambiar los modelos de negocio, y crear nuevas formas de trabajo, educación y entretenimiento.</p>
+                </div>
+
+                <div class="question-item bg-white p-4 rounded-lg border-l-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">2. ¿Qué elementos conforman el ecosistema móvil?</h4>
+                    <p class="answer-text text-gray-700">El ecosistema móvil está conformado por: dispositivos móviles (smartphones, tablets), sistemas operativos (iOS, Android), redes de telecomunicaciones (3G, 4G, 5G), tiendas de aplicaciones (App Store, Google Play), desarrolladores de aplicaciones, proveedores de servicios, infraestructura de conectividad, y usuarios finales.</p>
+                </div>
+
+                <div class="question-item bg-white p-4 rounded-lg border-l-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">3. ¿Qué se entiende por movilidad digital y por qué es importante en el mundo actual?</h4>
+                    <p class="answer-text text-gray-700">La movilidad digital se refiere a la capacidad de acceder, procesar y compartir información desde cualquier lugar y en cualquier momento a través de dispositivos móviles. Es importante porque permite mayor flexibilidad laboral, acceso inmediato a servicios, mejora la productividad, facilita la inclusión digital, y habilita nuevos modelos de negocio y servicios personalizados.</p>
+                </div>
+
+                <div class="question-item bg-white p-4 rounded-lg border-l-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">4. ¿Cuántos usuarios móviles se proyectan para 2025 según el documento?</h4>
+                    <p class="answer-text text-gray-700">Según las proyecciones mencionadas en el documento, se estima que para 2025 habrá aproximadamente 7.5 mil millones de usuarios móviles a nivel mundial, lo que representa más del 90% de la población global con acceso a tecnologías móviles.</p>
+                </div>
+
+                <div class="question-item bg-white p-4 rounded-lg border-l-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">5. Explica cómo las tecnologías móviles han transformado la gestión empresarial y la educación.</h4>
+                    <p class="answer-text text-gray-700"><strong>Gestión empresarial:</strong> Han permitido el trabajo remoto, la gestión en tiempo real de recursos, la comunicación instantánea entre equipos, el acceso móvil a sistemas empresariales, y la toma de decisiones basada en datos en tiempo real. <strong>Educación:</strong> Han facilitado el aprendizaje a distancia, el acceso a recursos educativos globales, la personalización del aprendizaje, la colaboración entre estudiantes, y la creación de nuevas metodologías pedagógicas interactivas.</p>
+                </div>
+
+                <div class="question-item bg-white p-4 rounded-lg border-l-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">6. ¿Qué sectores industriales han sido más impactados por las aplicaciones móviles? Menciona al menos tres.</h4>
+                    <p class="answer-text text-gray-700">Los sectores más impactados incluyen: <strong>1) Comercio y retail</strong> (e-commerce móvil, pagos digitales), <strong>2) Transporte y logística</strong> (aplicaciones de ride-sharing, seguimiento de envíos), <strong>3) Servicios financieros</strong> (banca móvil, fintech), <strong>4) Salud</strong> (telemedicina, monitoreo de salud), y <strong>5) Entretenimiento</strong> (streaming, gaming móvil).</p>
+                </div>
+
+                <div class="question-item bg-white p-4 rounded-lg border-l-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">7. ¿Cómo las aplicaciones móviles simplifican la vida cotidiana de los usuarios?</h4>
+                    <p class="answer-text text-gray-700">Las aplicaciones móviles simplifican la vida cotidiana al: automatizar tareas rutinarias, proporcionar acceso instantáneo a servicios (banca, compras, transporte), facilitar la comunicación y las relaciones sociales, ofrecer entretenimiento personalizado, permitir la gestión eficiente del tiempo y las actividades, y brindar información relevante en tiempo real según el contexto y ubicación del usuario.</p>
+                </div>
+
+                <div class="question-item bg-white p-4 rounded-lg border-l-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">8. ¿Qué papel cumplen la Inteligencia Artificial, la Realidad Aumentada y el Internet de las Cosas en las apps modernas?</h4>
+                    <p class="answer-text text-gray-700"><strong>IA:</strong> Personaliza experiencias, automatiza procesos, mejora la toma de decisiones y habilita asistentes virtuales. <strong>Realidad Aumentada:</strong> Enriquece la experiencia del usuario superponiendo información digital al mundo real, útil en comercio, educación y entretenimiento. <strong>IoT:</strong> Conecta dispositivos físicos con aplicaciones móviles, permitiendo el control remoto de hogares inteligentes, monitoreo de salud, y gestión de ciudades inteligentes.</p>
+                </div>
+
+                <div class="question-item bg-white p-4 rounded-lg border-l-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">9. Explica la relevancia de las redes sociales y la mensajería instantánea en la conectividad social.</h4>
+                    <p class="answer-text text-gray-700">Las redes sociales y la mensajería instantánea han redefinido la conectividad social al: eliminar barreras geográficas y temporales, crear comunidades globales, facilitar el intercambio de información y experiencias, permitir la comunicación multimedia en tiempo real, influir en la opinión pública y los movimientos sociales, y generar nuevas formas de expresión cultural y personal.</p>
+                </div>
+
+                <div class="question-item bg-white p-4 rounded-lg border-l-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">10. ¿Cómo contribuyen las aplicaciones móviles a la productividad empresarial?</h4>
+                    <p class="answer-text text-gray-700">Las aplicaciones móviles contribuyen a la productividad empresarial mediante: la automatización de procesos de negocio, el acceso remoto a sistemas empresariales, la colaboración en tiempo real entre equipos distribuidos, la gestión eficiente de recursos y proyectos, el análisis de datos en tiempo real para la toma de decisiones, y la mejora en la atención al cliente a través de canales digitales.</p>
+                </div>
+
+                <div class="question-item bg-white p-4 rounded-lg border-l-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">11. Menciona un beneficio clave del comercio móvil para la economía.</h4>
+                    <p class="answer-text text-gray-700">Un beneficio clave del comercio móvil es la democratización del acceso al mercado global, permitiendo que pequeñas y medianas empresas puedan llegar a clientes en cualquier parte del mundo sin necesidad de infraestructura física costosa, lo que impulsa el crecimiento económico, genera empleo, y fomenta la innovación empresarial.</p>
+                </div>
+
+                <div class="question-item bg-white p-4 rounded-lg border-l-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">12. ¿Cuántos usuarios de mensajería móvil se proyectan para 2025?</h4>
+                    <p class="answer-text text-gray-700">Según las proyecciones mencionadas, se estima que para 2025 habrá aproximadamente 4.8 mil millones de usuarios de mensajería móvil a nivel mundial, lo que representa un crecimiento significativo en la adopción de plataformas de comunicación instantánea.</p>
+                </div>
+
+                <div class="question-item bg-white p-4 rounded-lg border-l-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">13. ¿Qué características hicieron de WhatsApp, Uber y TikTok aplicaciones transformadoras?</h4>
+                    <p class="answer-text text-gray-700"><strong>WhatsApp:</strong> Comunicación gratuita, interfaz simple, cifrado end-to-end, y funcionalidad multiplataforma. <strong>Uber:</strong> Modelo de economía colaborativa, geolocalización en tiempo real, pagos integrados, y transformación del transporte urbano. <strong>TikTok:</strong> Algoritmo de IA personalizado, formato de video corto, herramientas de creación accesibles, y viralización de contenido.</p>
+                </div>
+
+                <div class="question-item bg-white p-4 rounded-lg border-l-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">14. ¿Qué beneficios aportan las aplicaciones de hogares inteligentes y de salud móvil?</h4>
+                    <p class="answer-text text-gray-700"><strong>Hogares inteligentes:</strong> Eficiencia energética, seguridad mejorada, comodidad y automatización, control remoto de dispositivos, y reducción de costos operativos. <strong>Salud móvil:</strong> Monitoreo continuo de signos vitales, acceso a telemedicina, gestión personalizada de medicamentos, prevención proactiva de enfermedades, y democratización del acceso a servicios de salud.</p>
+                </div>
+
+                <div class="question-item bg-white p-4 rounded-lg border-l-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">15. Define tecnología inalámbrica y su importancia en la experiencia móvil moderna.</h4>
+                    <p class="answer-text text-gray-700">La tecnología inalámbrica es el conjunto de métodos de comunicación que transmiten información sin necesidad de cables físicos, utilizando ondas electromagnéticas. Su importancia radica en que habilita la movilidad real, permite la conectividad ubicua, facilita la escalabilidad de redes, reduce costos de infraestructura, y es fundamental para el Internet de las Cosas y las ciudades inteligentes.</p>
+                </div>
+
+                <div class="question-item bg-white p-4 rounded-lg border-l-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">16. Explica las características principales de las tecnologías: 5G, Wi-Fi 6/7 y Bluetooth.</h4>
+                    <p class="answer-text text-gray-700"><strong>5G:</strong> Ultra-alta velocidad (hasta 10 Gbps), latencia ultra-baja (<1ms), conectividad masiva de dispositivos. <strong>Wi-Fi 6/7:</strong> Mayor eficiencia espectral, mejor rendimiento en entornos densos, menor consumo energético, velocidades hasta 30 Gbps (Wi-Fi 7). <strong>Bluetooth:</strong> Bajo consumo energético, conexiones de corto alcance, facilidad de emparejamiento, ideal para dispositivos wearables y IoT.</p>
+                </div>
+
+                <div class="question-item bg-white p-4 rounded-lg border-l-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">17. ¿Qué tecnologías emergentes se mencionan para ampliar la conectividad en el futuro?</h4>
+                    <p class="answer-text text-gray-700">Las tecnologías emergentes incluyen: redes satelitales de baja órbita (LEO), comunicaciones Li-Fi (luz visible), redes mesh descentralizadas, comunicación cuántica, redes 6G, edge computing distribuido, y tecnologías de comunicación vehicular (V2X) para vehículos autónomos.</p>
+                </div>
+
+                <div class="question-item bg-white p-4 rounded-lg border-l-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">18. ¿Cómo contribuyen los sistemas V2X y las redes satelitales a la movilidad y la seguridad?</h4>
+                    <p class="answer-text text-gray-700"><strong>Sistemas V2X:</strong> Permiten comunicación entre vehículos, infraestructura y peatones, mejorando la seguridad vial, optimizando el tráfico, y habilitando la conducción autónoma. <strong>Redes satelitales:</strong> Proporcionan conectividad global en áreas remotas, servicios de emergencia, navegación precisa, y comunicaciones de respaldo en desastres naturales.</p>
+                </div>
+
+                <div class="question-item bg-white p-4 rounded-lg border-l-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">19. ¿Qué desafíos emergentes plantea el futuro de las tecnologías móviles en términos de privacidad, ciberseguridad y brecha digital?</h4>
+                    <p class="answer-text text-gray-700"><strong>Privacidad:</strong> Protección de datos personales, consentimiento informado, transparencia en el uso de información. <strong>Ciberseguridad:</strong> Protección contra ataques sofisticados, seguridad en IoT, autenticación biométrica. <strong>Brecha digital:</strong> Acceso equitativo a tecnologías, alfabetización digital, infraestructura en áreas rurales, y costos accesibles para poblaciones vulnerables.</p>
+                </div>
+
+                <div class="question-item bg-white p-4 rounded-lg border-l-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">20. ¿Por qué se afirma que la era móvil no es solo el futuro, sino el presente?</h4>
+                    <p class="answer-text text-gray-700">Se afirma que la era móvil es el presente porque las tecnologías móviles ya han alcanzado una adopción masiva global, transformado fundamentalmente la forma en que trabajamos, nos comunicamos, consumimos, y vivimos. La mayoría de las interacciones digitales ocurren a través de dispositivos móviles, y las empresas han adoptado estrategias "mobile-first" como estándar, no como una tendencia futura.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Cuestionario 2 -->
+    <div id="modal2" class="modal">
+        <div class="modal-content">
+            <div class="bg-gradient-to-r from-purple-500 to-violet-600 text-white p-6 rounded-t-2xl">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-2xl font-bold">Cuestionario 2: Arquitectura de Aplicaciones Móviles</h3>
+                    <button onclick="closeModal('modal2')" class="close-btn text-white hover:text-gray-200 text-3xl font-bold">×</button>
+                </div>
+            </div>
+            <div class="p-6 space-y-6">
+                <div class="question-item bg-white p-4 rounded-lg border-l-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">1. ¿Qué se entiende por arquitectura de una aplicación móvil y cuáles son sus factores clave?</h4>
+                    <p class="answer-text text-gray-700">La arquitectura de una aplicación móvil es el diseño estructural que define cómo se organizan y comunican los componentes de software para crear una experiencia móvil funcional. Los factores clave incluyen: escalabilidad, rendimiento, seguridad, usabilidad, mantenibilidad, compatibilidad multiplataforma, gestión de recursos limitados (batería, memoria), y capacidad de funcionar en entornos de conectividad variable.</p>
+                </div>
+
+                <div class="question-item bg-white p-4 rounded-lg border-l-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">2. ¿Qué diferencia existe entre aplicaciones nativas, web móviles e híbridas?</h4>
+                    <p class="answer-text text-gray-700"><strong>Nativas:</strong> Desarrolladas específicamente para un sistema operativo (iOS/Android) usando lenguajes nativos. <strong>Web móviles:</strong> Aplicaciones web optimizadas para dispositivos móviles, ejecutadas en navegadores. <strong>Híbridas:</strong> Combinan tecnologías web (HTML, CSS, JS) encapsuladas en un contenedor nativo, permitiendo acceso a funciones del dispositivo.</p>
+                </div>
+
+                <div class="question-item bg-white p-4 rounded-lg border-l-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">3. Menciona dos ventajas y dos desventajas de las aplicaciones nativas.</h4>
+                    <p class="answer-text text-gray-700"><strong>Ventajas:</strong> 1) Máximo rendimiento y fluidez al aprovechar completamente las capacidades del dispositivo, 2) Acceso completo a todas las APIs y funciones nativas del sistema operativo. <strong>Desventajas:</strong> 1) Mayor costo de desarrollo al requerir equipos especializados para cada plataforma, 2) Tiempo de desarrollo más largo debido a la necesidad de crear versiones separadas para iOS y Android.</p>
+                </div>
+
+                <div class="question-item bg-white p-4 rounded-lg border-l-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">4. Explica las principales limitaciones de las aplicaciones web móviles.</h4>
+                    <p class="answer-text text-gray-700">Las principales limitaciones incluyen: acceso limitado a funciones nativas del dispositivo (cámara, GPS, sensores), dependencia de la conectividad a internet, rendimiento inferior comparado con aplicaciones nativas, limitaciones en la experiencia de usuario debido a las restricciones del navegador, y menor capacidad de almacenamiento local y procesamiento offline.</p>
+                </div>
+
+                <div class="question-item bg-white p-4 rounded-lg border-l-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">5. ¿Por qué las aplicaciones híbridas representan un balance entre costo y rendimiento?</h4>
+                    <p class="answer-text text-gray-700">Las aplicaciones híbridas representan un balance porque permiten desarrollar una sola base de código que funciona en múltiples plataformas, reduciendo significativamente los costos y tiempos de desarrollo. Aunque no alcanzan el rendimiento máximo de las aplicaciones nativas, ofrecen un rendimiento aceptable para la mayoría de casos de uso, mientras mantienen acceso a funciones del dispositivo a través de plugins y frameworks como Cordova o React Native.</p>
+                </div>
+
+                <div class="question-item bg-white p-4 rounded-lg border-l-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">6. ¿Qué papel cumple la arquitectura Wireless Internet en la conectividad móvil moderna?</h4>
+                    <p class="answer-text text-gray-700">La arquitectura Wireless Internet es fundamental para la conectividad móvil moderna ya que proporciona la infraestructura que permite el acceso ubicuo a internet sin cables. Facilita la comunicación entre dispositivos móviles y servidores remotos, habilita servicios en la nube, permite la sincronización de datos en tiempo real, y soporta aplicaciones que requieren conectividad constante como redes sociales, streaming, y servicios de geolocalización.</p>
+                </div>
+
+                <div class="question-item bg-white p-4 rounded-lg border-l-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">7. ¿Cuáles son los principales modos de conexión en aplicaciones móviles y cómo afectan la experiencia del usuario?</h4>
+                    <p class="answer-text text-gray-700">Los principales modos son: <strong>Online:</strong> Funcionalidad completa con acceso a datos en tiempo real. <strong>Offline:</strong> Funcionalidad limitada usando datos almacenados localmente. <strong>Sync:</strong> Sincronización automática cuando se restablece la conexión. Estos modos afectan la experiencia al determinar qué funciones están disponibles, la velocidad de respuesta de la aplicación, y la consistencia de los datos mostrados al usuario.</p>
+                </div>
+
+                <div class="question-item bg-white p-4 rounded-lg border-l-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">8. Da un ejemplo de cómo una aplicación bancaria gestiona la sincronización en entornos con poca conectividad.</h4>
+                    <p class="answer-text text-gray-700">Una aplicación bancaria puede almacenar localmente el historial de transacciones recientes y el saldo de la última sincronización. En modo offline, permite consultar estos datos y programar transferencias que se ejecutarán cuando se restablezca la conexión. Utiliza colas de transacciones pendientes, validación local de fondos disponibles, y sincronización incremental para actualizar solo los cambios nuevos, minimizando el uso de datos y mejorando la experiencia en conexiones lentas.</p>
+                </div>
+
+                <div class="question-item bg-white p-4 rounded-lg border-l-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">9. ¿Qué caracteriza a la arquitectura Smart Client y en qué se diferencia de un cliente liviano?</h4>
+                    <p class="answer-text text-gray-700">La arquitectura Smart Client se caracteriza por tener lógica de negocio distribuida entre el cliente y el servidor, capacidad de procesamiento local, almacenamiento de datos en el dispositivo, y funcionamiento offline. Se diferencia del cliente liviano en que este último depende completamente del servidor para procesamiento y almacenamiento, requiere conexión constante, y tiene mínima lógica de negocio en el dispositivo cliente.</p>
+                </div>
+
+                <div class="question-item bg-white p-4 rounded-lg border-l-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">10. ¿Cuáles son las principales ventajas del enfoque Smart Client en aplicaciones móviles?</h4>
+                    <p class="answer-text text-gray-700">Las principales ventajas incluyen: mejor rendimiento al procesar datos localmente, funcionalidad offline que permite usar la aplicación sin conexión, menor latencia en las interacciones del usuario, reducción del tráfico de red al procesar datos localmente, mejor experiencia de usuario con respuestas más rápidas, y mayor resistencia a fallos de conectividad.</p>
+                </div>
+
+                <div class="question-item bg-white p-4 rounded-lg border-l-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">11. Menciona dos retos técnicos del desarrollo bajo el modelo Smart Client.</h4>
+                    <p class="answer-text text-gray-700">1) <strong>Sincronización de datos:</strong> Gestionar conflictos cuando los mismos datos son modificados offline en múltiples dispositivos, requiriendo algoritmos complejos de resolución de conflictos. 2) <strong>Gestión de versiones:</strong> Mantener compatibilidad entre diferentes versiones de la aplicación cliente y el servidor, especialmente cuando la lógica de negocio está distribuida entre ambos componentes.</p>
+                </div>
+
+                <div class="question-item bg-white p-4 rounded-lg border-l-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">12. ¿Qué es la arquitectura Messaging y qué rol cumplen las colas de mensajes y los message brokers?</h4>
+                    <p class="answer-text text-gray-700">La arquitectura Messaging es un patrón de comunicación asíncrona donde los componentes intercambian información a través de mensajes. Las <strong>colas de mensajes</strong> almacenan temporalmente los mensajes hasta que el receptor esté disponible para procesarlos. Los <strong>message brokers</strong> actúan como intermediarios que enrutan, transforman y entregan mensajes entre diferentes componentes, garantizando la entrega y gestionando la comunicación entre servicios distribuidos.</p>
+                </div>
+
+                <div class="question-item bg-white p-4 rounded-lg border-l-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">13. Explica los beneficios de la comunicación asíncrona en aplicaciones móviles.</h4>
+                    <p class="answer-text text-gray-700">Los beneficios incluyen: mejor responsividad de la interfaz al no bloquear el hilo principal durante operaciones largas, mayor tolerancia a fallos de red ya que los mensajes pueden reenviarse automáticamente, mejor escalabilidad al permitir procesamiento distribuido, desacoplamiento entre componentes que facilita el mantenimiento, y capacidad de manejar picos de carga mediante colas que actúan como buffer.</p>
+                </div>
+
+                <div class="question-item bg-white p-4 rounded-lg border-l-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">14. ¿Qué desafíos implica garantizar la entrega de mensajes en arquitecturas de mensajería?</h4>
+                    <p class="answer-text text-gray-700">Los desafíos incluyen: garantizar la entrega exactamente una vez (evitar duplicados), manejar mensajes perdidos por fallos de red, gestionar el orden de entrega cuando es crítico, implementar mecanismos de retry y dead letter queues para mensajes fallidos, balancear entre consistencia y disponibilidad, y monitorear el estado de las colas para detectar cuellos de botella o fallos del sistema.</p>
+                </div>
+
+                <div class="question-item bg-white p-4 rounded-lg border-l-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">15. ¿Qué son las aplicaciones basadas en localización (LBS) y qué tecnologías permiten determinar la ubicación del usuario?</h4>
+                    <p class="answer-text text-gray-700">Las aplicaciones LBS (Location-Based Services) son servicios que utilizan la ubicación geográfica del usuario para proporcionar información o funcionalidades relevantes al contexto espacial. Las tecnologías incluyen: GPS (Global Positioning System), triangulación de torres celulares, Wi-Fi positioning, Bluetooth beacons, sensores inerciales (acelerómetro, giroscopio), y sistemas de posicionamiento indoor como UWB (Ultra-Wideband).</p>
+                </div>
+
+                <div class="question-item bg-white p-4 rounded-lg border-l-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">16. Cita un ejemplo de aplicación de transporte y uno de entretenimiento que utilicen servicios basados en localización.</h4>
+                    <p class="answer-text text-gray-700"><strong>Transporte:</strong> Uber utiliza geolocalización para conectar conductores y pasajeros, calcular rutas óptimas, estimar tiempos de llegada, y determinar tarifas basadas en la distancia. <strong>Entretenimiento:</strong> Pokémon GO utiliza GPS y realidad aumentada para colocar criaturas virtuales en ubicaciones del mundo real, creando una experiencia de juego que requiere movimiento físico y exploración de diferentes lugares.</p>
+                </div>
+
+                <div class="question-item bg-white p-4 rounded-lg border-l-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">17. ¿Cuáles son los principales retos de las LBS relacionados con privacidad y consumo de batería?</h4>
+                    <p class="answer-text text-gray-700"><strong>Privacidad:</strong> Protección de datos de ubicación sensibles, obtención de consentimiento informado, anonimización de datos de tracking, y cumplimiento de regulaciones como GDPR. <strong>Consumo de batería:</strong> El GPS y otros sensores de ubicación consumen mucha energía, requiriendo optimización mediante técnicas como geofencing, ajuste de frecuencia de actualización, uso de ubicación aproximada cuando sea suficiente, y gestión inteligente de sensores.</p>
+                </div>
+
+                <div class="question-item bg-white p-4 rounded-lg border-l-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">18. Explica cómo la geolocalización puede transformar modelos de negocio digitales.</h4>
+                    <p class="answer-text text-gray-700">La geolocalización transforma modelos de negocio al: habilitar servicios de proximidad y entrega bajo demanda, permitir publicidad contextual basada en ubicación, crear nuevos mercados como la economía colaborativa de transporte, facilitar el comercio local y omnicanal, generar datos valiosos sobre patrones de movilidad para análisis de mercado, y permitir servicios personalizados basados en el contexto geográfico del usuario.</p>
+                </div>
+
+                <div class="question-item bg-white p-4 rounded-lg border-l-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">19. ¿Por qué la arquitectura móvil es clave para la escalabilidad y el éxito de una aplicación?</h4>
+                    <p class="answer-text text-gray-700">La arquitectura móvil es clave porque determina la capacidad de la aplicación para manejar el crecimiento de usuarios, adaptarse a nuevos requisitos, mantener el rendimiento bajo carga, facilitar el mantenimiento y actualizaciones, optimizar el uso de recursos limitados del dispositivo, y proporcionar una experiencia de usuario consistente. Una buena arquitectura permite escalar tanto técnicamente como en términos de funcionalidades del negocio.</p>
+                </div>
+
+                <div class="question-item bg-white p-4 rounded-lg border-l-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">20. Según el documento, ¿qué pilares deben guiar el diseño arquitectónico de aplicaciones móviles modernas?</h4>
+                    <p class="answer-text text-gray-700">Los pilares fundamentales incluyen: <strong>Rendimiento:</strong> Optimización para recursos limitados y respuesta rápida. <strong>Seguridad:</strong> Protección de datos y comunicaciones. <strong>Usabilidad:</strong> Interfaz intuitiva y experiencia fluida. <strong>Escalabilidad:</strong> Capacidad de crecimiento. <strong>Conectividad:</strong> Funcionamiento en diversos escenarios de red. <strong>Mantenibilidad:</strong> Código limpio y arquitectura modular. <strong>Compatibilidad:</strong> Soporte multiplataforma y versionado.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function goBack() {
+            window.history.back();
+        }
+
+        // Cerrar modal al hacer clic fuera del contenido
+        window.onclick = function(event) {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        }
+
+        // Cerrar modal con tecla Escape
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                const modals = document.querySelectorAll('.modal');
+                modals.forEach(modal => {
+                    modal.style.display = 'none';
+                });
+                document.body.style.overflow = 'auto';
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97bff1c79687cdca',t:'MTc1NzM1MDIyMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
